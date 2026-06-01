@@ -13,6 +13,7 @@ const screenRating = document.getElementById('screen-rating');
 const screenSuccess = document.getElementById('screen-success');
 const screenCo2Success = document.getElementById('screen-co2-success');
 const screenStats = document.getElementById('screen-stats');
+const screenInfo = document.getElementById('screen-info');
 
 const btnStart = document.getElementById('btn-start');
 const btnToDislikes = document.getElementById('btn-to-dislikes');
@@ -20,7 +21,9 @@ const btnToCamera = document.getElementById('btn-to-camera');
 const btnBack = document.getElementById('btn-back');
 const btnProfile = document.getElementById('btn-profile'); 
 const btnShowStats = document.getElementById('btn-show-stats'); 
+const btnInfo = document.getElementById('btn-info'); 
 const btnCloseStats = document.getElementById('btn-close-stats'); 
+const btnCloseInfo = document.getElementById('btn-close-info'); 
 const btnToRecipe = document.getElementById('btn-to-recipe');
 const btnToCooking = document.getElementById('btn-to-cooking');
 const btnFinish = document.getElementById('btn-finish');
@@ -56,7 +59,7 @@ const feedbackText = document.getElementById('feedback-text');
 let currentRatingValue = 0;
 let savedImage = null;
 
-// Navigatie-geheugen voor profiel en statistieken knoppen
+// Navigatie-geheugen voor profiel, info en statistieken knoppen
 let previousActiveScreen = null; 
 let isEditingFromProfileBtn = false;
 
@@ -75,32 +78,29 @@ let appTotals = {
 };
 
 // ==========================================
-// 3. TOP BAR BUTTONS LOGICA (Profiel & Statistieken Dashboard)
+// 3. TOP BAR BUTTONS LOGICA
 // ==========================================
 
 // Profiel openen
 btnProfile.addEventListener('click', () => {
     const activeScreen = document.querySelector('.screen.active');
-    if (activeScreen.id === 'screen-diet' || activeScreen.id === 'screen-dislikes' || activeScreen.id === 'screen-stats') return;
+    if (activeScreen.id === 'screen-diet' || activeScreen.id === 'screen-dislikes' || activeScreen.id === 'screen-stats' || activeScreen.id === 'screen-info') return;
 
     previousActiveScreen = activeScreen;
     isEditingFromProfileBtn = true;
 
     activeScreen.classList.remove('active');
-    // GEFIXT: classList toegevoegd zodat het scherm foutloos opent
     screenDiet.classList.add('active');
     btnBack.classList.remove('hidden');
     btnToCamera.innerText = "Instellingen opslaan";
 });
 
-// Statistieken dashboard openen via het grafiek-icoontje
+// Statistieken dashboard openen
 btnShowStats.addEventListener('click', () => {
     const activeScreen = document.querySelector('.screen.active');
-    if (activeScreen.id === 'screen-diet' || activeScreen.id === 'screen-dislikes' || activeScreen.id === 'screen-stats') return;
+    if (activeScreen.id === 'screen-diet' || activeScreen.id === 'screen-dislikes' || activeScreen.id === 'screen-stats' || activeScreen.id === 'screen-info') return;
 
     previousActiveScreen = activeScreen;
-
-    // Bouw live het dashboard op met de nieuwste data
     updateStatsDashboardDisplay();
 
     activeScreen.classList.remove('active');
@@ -108,9 +108,33 @@ btnShowStats.addEventListener('click', () => {
     btnBack.classList.remove('hidden');
 });
 
+// Uitleg informatiescherm openen
+btnInfo.addEventListener('click', () => {
+    const activeScreen = document.querySelector('.screen.active');
+    if (activeScreen.id === 'screen-diet' || activeScreen.id === 'screen-dislikes' || activeScreen.id === 'screen-stats' || activeScreen.id === 'screen-info') return;
+
+    previousActiveScreen = activeScreen;
+
+    activeScreen.classList.remove('active');
+    screenInfo.classList.add('active');
+    btnBack.classList.remove('hidden');
+});
+
 // Statistieken sluiten
 btnCloseStats.addEventListener('click', () => {
     screenStats.classList.remove('active');
+    if (previousActiveScreen) {
+        previousActiveScreen.classList.add('active');
+        if (previousActiveScreen.id === 'screen-start') btnBack.classList.add('hidden');
+    } else {
+        screenStart.classList.add('active');
+        btnBack.classList.add('hidden');
+    }
+});
+
+// Informatiescherm sluiten
+btnCloseInfo.addEventListener('click', () => {
+    screenInfo.classList.remove('active');
     if (previousActiveScreen) {
         previousActiveScreen.classList.add('active');
         if (previousActiveScreen.id === 'screen-start') btnBack.classList.add('hidden');
@@ -167,8 +191,8 @@ cameraInput.addEventListener('change', (event) => {
         savedImage = URL.createObjectURL(file);
         cameraPreview.src = savedImage;
         btnCapture.innerText = "Volgende";
-        btnCapture.style.backgroundColor = "#4CAF50"; 
-        btnCapture.style.color = "#ffffff";
+        btnCapture.style.backgroundColor = "var(--bg-light-mint)"; 
+        btnCapture.style.color = "var(--primary-dark-green)";
     }
 });
 
@@ -190,6 +214,8 @@ document.querySelectorAll('.btn-select-recipe').forEach((button) => {
 // Scherm 5 -> Scherm 6
 btnToCooking.addEventListener('click', () => {
     screenIngredientsList.classList.remove('active');
+    // Herstel de standaardtitel voor het geval we net uit een historie-reproductie komen
+    document.querySelector('#screen-cooking-steps .app-title').innerHTML = `Aan de slag met Chef Bram!`;
     screenCookingSteps.classList.add('active');
 });
 
@@ -244,7 +270,7 @@ btnFinalFinish.addEventListener('click', () => {
 });
 
 // ==========================================
-// 5. FUNCTIE: UPDATE DASHBOARD DATA
+// 5. FUNCTIE: UPDATE DASHBOARD DATA & KLIKBARE HISTORIE
 // ==========================================
 function updateStatsDashboardDisplay() {
     document.getElementById('total-money-saved').innerText = "€ " + appTotals.totalMoney.toFixed(2).replace('.', ',');
@@ -279,13 +305,31 @@ function updateStatsDashboardDisplay() {
                 <span class="history-recipe-name">${item.title}</span>
                 <div class="history-stars">${starsHtml}</div>
             `;
+
+            // GLOEDNIEUW: Maak de kaartjes klikbaar om het recept direct opnieuw te kunnen koken!
+            historyItem.addEventListener('click', () => {
+                // Sla de titel op voor de eventuele nieuwe beoordeling aan het einde
+                selectedRecipeTitle = item.title;
+
+                // Sluit het dashboard en spring direct naar de Bereidingswijze (Scherm 6)
+                screenStats.classList.remove('active');
+                screenCookingSteps.classList.add('active');
+
+                // Update dynamisch de titel bovenin Scherm 6 om te laten zien welk historisch recept openstaat
+                document.querySelector('#screen-cooking-steps .app-title').innerHTML = item.title;
+
+                // Toon de terugknop om eventueel weer terug te keren naar de statistieken
+                btnBack.classList.remove('hidden');
+                previousActiveScreen = screenStats;
+            });
+
             historyContainer.appendChild(historyItem);
         });
     }
 }
 
 // ==========================================
-// 6. INTERACTIE LOGICA: DIËTEN & DISLIKES
+// 6. INTERACTIE LOGICA: DIËTEN & DISLIKES (Scherm 1b & 1c)
 // ==========================================
 dietButtons.forEach(button => {
     button.addEventListener('click', () => {
@@ -296,7 +340,9 @@ dietButtons.forEach(button => {
 });
 
 document.querySelectorAll('.dislike-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
+    chip.addEventListener('click', (e) => {
+        if (e.target.classList.contains('chip-remove')) return;
+
         chip.classList.toggle('selected');
         const value = chip.getAttribute('data-value');
         if (chip.classList.contains('selected')) {
@@ -305,6 +351,15 @@ document.querySelectorAll('.dislike-chip').forEach(chip => {
             userPreferences.dislikes = userPreferences.dislikes.filter(item => item !== value);
         }
     });
+
+    const removeIcon = chip.querySelector('.chip-remove');
+    if (removeIcon) {
+        removeIcon.addEventListener('click', () => {
+            const value = chip.getAttribute('data-value');
+            userPreferences.dislikes = userPreferences.dislikes.filter(item => item !== value);
+            chip.remove(); 
+        });
+    }
 });
 
 function addManualDislike() {
@@ -313,13 +368,17 @@ function addManualDislike() {
         if (!userPreferences.dislikes.includes(textValue)) {
             userPreferences.dislikes.push(textValue);
         }
+        
         const newChip = document.createElement('span');
         newChip.classList.add('chip', 'dislike-chip', 'selected');
-        newChip.innerText = inputManualDislike.value.trim();
+        newChip.setAttribute('data-value', textValue);
+        newChip.innerHTML = `${inputManualDislike.value.trim()} <i class="fa-solid fa-xmark chip-remove"></i>`;
+        
         newChip.addEventListener('click', () => {
             newChip.remove();
             userPreferences.dislikes = userPreferences.dislikes.filter(item => item !== textValue);
         });
+
         dislikesPresetsContainer.appendChild(newChip);
         inputManualDislike.value = "";
         inputManualDislike.focus();
@@ -332,15 +391,28 @@ inputManualDislike.addEventListener('keypress', (e) => {
 });
 
 // ==========================================
-// 7. LOGICA HANDMATIGE CHIPS TOEVOEGEN
+// 7. LOGICA INGREDIËNTEN CHIPS TOEVOEGEN & VERWIJDEREN (Scherm 3)
 // ==========================================
+function attachScanChipRemovalListeners() {
+    document.querySelectorAll('.scan-chip').forEach(chip => {
+        const removeIcon = chip.querySelector('.chip-remove');
+        if (removeIcon) {
+            removeIcon.addEventListener('click', () => {
+                chip.remove();
+            });
+        }
+    });
+}
+attachScanChipRemovalListeners();
+
 function addSingleIngredientChip() {
     const textValue = inputManualIngredient.value.trim();
     if (textValue !== "") {
         const newChip = document.createElement('span');
-        newChip.classList.add('chip');
-        newChip.innerText = textValue;
+        newChip.classList.add('chip', 'scan-chip'); 
+        newChip.innerHTML = `${textValue} <i class="fa-solid fa-xmark chip-remove"></i>`;
         ingredientsListContainer.appendChild(newChip);
+        attachScanChipRemovalListeners();
         inputManualIngredient.value = "";
         inputManualIngredient.focus();
     }
@@ -408,7 +480,7 @@ function animateCounter(element, target, prefix = "", isMoney = true, suffix = "
 btnBack.addEventListener('click', () => {
     const activeScreen = document.querySelector('.screen.active');
 
-    if (activeScreen.id === 'screen-stats') {
+    if (activeScreen.id === 'screen-stats' || activeScreen.id === 'screen-info') {
         activeScreen.classList.remove('active');
         if (previousActiveScreen) {
             previousActiveScreen.classList.add('active');
@@ -456,6 +528,11 @@ btnBack.addEventListener('click', () => {
     }
     else if (screenCookingSteps.classList.contains('active')) {
         screenCookingSteps.classList.remove('active');
-        screenIngredientsList.classList.add('active');
+        if (previousActiveScreen && previousActiveScreen.id === 'screen-stats') {
+            // Als we vanuit de historie kwamen, brengt de terugknop ons keurig terug naar de historie
+            screenStats.classList.add('active');
+        } else {
+            screenIngredientsList.classList.add('active');
+        }
     }
 });

@@ -27,7 +27,7 @@
                 <button id="btn-profile" class="profile-btn" aria-label="Mijn Profiel">
                     <i class="fa-solid fa-user"></i>
                 </button>
-                <button class="info-btn" aria-label="Informatie">
+                <button id="btn-info" class="info-btn" aria-label="Informatie">
                     <i class="fa-solid fa-circle-info"></i>
                 </button>
             </div>
@@ -54,6 +54,13 @@
             <div class="diet-options-container">
                 <button class="diet-opt-btn" data-diet="vegan">Veganistisch</button>
                 <button class="diet-opt-btn" data-diet="vega">Vegetarisch</button>
+                <button class="diet-opt-btn" data-diet="flexi">Flexitarisch</button>
+                <button class="diet-opt-btn" data-diet="pesco">Pescotarisch</button>
+                <button class="diet-opt-btn" data-diet="glutenfree">Glutenvrij</button>
+                <button class="diet-opt-btn" data-diet="lactosefree">Lactosevrij</button>
+                <button class="diet-opt-btn" data-diet="keto">Keto</button>
+                <button class="diet-opt-btn" data-diet="paleo">Paleo</button>
+                <button class="diet-opt-btn" data-diet="lowcarb">Low-carb</button>
                 <button class="diet-opt-btn" data-diet="halal">Halal</button>
                 <button class="diet-opt-btn" data-diet="kosher">Kosher</button>
                 <button class="diet-opt-btn active" data-diet="none">Geen specifiek dieet</button>
@@ -71,12 +78,12 @@
             <p class="onboarding-subtitle">Selecteer ingrediënten die we uit je recepten moeten filteren.</p>
             
             <div class="ingredients-chips dislikes-chips" id="dislikes-presets">
-                <span class="chip dislike-chip" data-value="koriander">Koriander</span>
-                <span class="chip dislike-chip" data-value="champignons">Champignons</span>
-                <span class="chip dislike-chip" data-value="vis">Vis</span>
-                <span class="chip dislike-chip" data-value="olijven">Olijven</span>
-                <span class="chip dislike-chip" data-value="spruitjes">Spruitjes</span>
-                <span class="chip dislike-chip" data-value="knoflook">Knoflook</span>
+                <span class="chip dislike-chip" data-value="koriander">Koriander <i class="fa-solid fa-xmark chip-remove"></i></span>
+                <span class="chip dislike-chip" data-value="champignons">Champignons <i class="fa-solid fa-xmark chip-remove"></i></span>
+                <span class="chip dislike-chip" data-value="vis">Vis <i class="fa-solid fa-xmark chip-remove"></i></span>
+                <span class="chip dislike-chip" data-value="olijven">Olijven <i class="fa-solid fa-xmark chip-remove"></i></span>
+                <span class="chip dislike-chip" data-value="spruitjes">Spruitjes <i class="fa-solid fa-xmark chip-remove"></i></span>
+                <span class="chip dislike-chip" data-value="knoflook">Knoflook <i class="fa-solid fa-xmark chip-remove"></i></span>
             </div>
 
             <div class="manual-ingredient-container">
@@ -114,9 +121,9 @@
             </div>
             
             <div class="ingredients-chips" id="ingredients-list">
-                <span class="chip">Wortel</span>
-                <span class="chip">Spinazie</span>
-                <span class="chip">Paprika</span>
+                <span class="chip scan-chip">Wortel <i class="fa-solid fa-xmark chip-remove"></i></span>
+                <span class="chip scan-chip">Spinazie <i class="fa-solid fa-xmark chip-remove"></i></span>
+                <span class="chip scan-chip">Paprika <i class="fa-solid fa-xmark chip-remove"></i></span>
             </div>
 
             <div class="manual-ingredient-container">
@@ -189,7 +196,7 @@
                     <h2 class="section-title"><i class="fa-solid fa-basket-shopping class-orange-icon"></i> Nog toevoegen (Seizoenstip!)</h2>
                     <div class="budget-alert">
                         <span class="budget-price">€ 1,45</span>
-                        <p class="budget-text">Dit ingrediënt is nu in het seizoen og kost minder dan €2,-!</p>
+                        <p class="budget-text">Dit ingrediënt is nu in het seizoen en kost minder dan €2,-!</p>
                     </div>
                     <ul class="ingredient-checklist buy-list">
                         <li>Kookroom (1 bekertje) <span class="item-cost">€ 0,85</span></li>
@@ -221,13 +228,13 @@
                     <div class="step-card">
                         <div class="step-number">2</div>
                         <div class="step-text">
-                            <p>Snijd ondertussen de <strong>halve paprika</strong> in kleine blokjes. Pel het teentje <strong>knoflook</strong> (jouw seizoens-toevoeging!) en hak deze fijn.</p>
+                            <p>Snijd ondertussen de <strong>halve paprika</strong> in kleine blokjes. Pel het teentje <strong>knoflook</strong> en hak deze fijn.</p>
                         </div>
                     </div>
                     <div class="step-card">
                         <div class="step-number">3</div>
                         <div class="step-text">
-                            <p>Verhit een scheutje olie in een koekenpan en fruit de knoflook 1 minuut. Voeg de paprika toe en bak deze 3-4 minuten mee op middelhoog vuur.</p>
+                            <p>Verhit een scheutje olie in een koekenpan und fruit de knoflook 1 minuut. Voeg de paprika toe en bak deze 3-4 minuten mee op middelhoog vuur.</p>
                         </div>
                     </div>
                     <div class="step-card">
@@ -251,7 +258,7 @@
 
         <main id="screen-rating" class="screen">
             <div class="brand-container">
-                <h1 class="app-title">What vond je ervan?</h1>
+                <h1 class="app-title">Wat vond je ervan?</h1>
             </div>
             <div class="rating-content">
                 <p class="rating-instruction">Geef het recept een aantal sterren:</p>
@@ -359,6 +366,54 @@
 
             <div class="action-container">
                 <button id="btn-close-stats" class="btn-primary">Sluiten</button>
+            </div>
+        </main>
+
+        <main id="screen-info" class="screen">
+            <div class="brand-container">
+                <h1 class="app-title">Hoe werkt Chef Bram?</h1>
+            </div>
+            
+            <div class="info-flow-container">
+                <p class="info-intro-text">Chef Bram helpt je om rondslingerende restjes, zoals die vergeten halve wortel of dat zakje spinazie, om te toveren tot een heerlijke maaltijd!</p>
+                
+                <div class="info-steps-scroll">
+                    <div class="info-step-item">
+                        <div class="info-step-badge"><i class="fa-solid fa-camera"></i></div>
+                        <div class="info-step-text">
+                            <h4>1. Verspreid &amp; fotografeer</h4>
+                            <p>Leg al je restjes los van elkaar op het aanrecht. Maak er recht van bovenaf een duidelijke foto van voor het allerbeste scanresultaat.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-step-item">
+                        <div class="info-step-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <div class="info-step-text">
+                            <h4>2. Controleer de scan</h4>
+                            <p>Chef Bram herkent automatisch je ingrediënten. Klopt er iets niet of mist er iets? You kunt altijd handmatig ingrediënten toevoegen of wissen.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-step-item">
+                        <div class="info-step-badge"><i class="fa-solid fa-brain"></i></div>
+                        <div class="info-step-text">
+                            <h4>3. Slimme recepten</h4>
+                            <p>De chef bedenkt maaltijden op basis van jouw dieet. Soms moet je een klein ingrediënt toevoegen uit de winkel, maar dat kost nooit meer dan € 2,-!</p>
+                        </div>
+                    </div>
+
+                    <div class="info-step-item">
+                        <div class="info-step-badge"><i class="fa-solid fa-utensils"></i></div>
+                        <div class="info-step-text">
+                            <h4>4. Kies, kook &amp; geniet</h4>
+                            <p>Kies je favoriete gerecht uit de top 3, volg de simpele kookstappen van Chef Bram en zet binnen no-time een heerlijke, duurzame maaltijd op tafel!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-container">
+                <button id="btn-close-info" class="btn-primary">Snap ik!</button>
             </div>
         </main>
 
