@@ -27,8 +27,8 @@
                 <button id="btn-profile" class="profile-btn" aria-label="Mijn Profiel">
                     <i class="fa-solid fa-user"></i>
                 </button>
-                <button id="btn-info" class="info-btn" aria-label="Informatie">
-                    <i class="fa-solid fa-circle-info"></i>
+                <button id="btn-info" class="info-btn" aria-label="Tips">
+                    <i class="fa-solid fa-lightbulb"></i>
                 </button>
             </div>
         </header>
@@ -94,6 +94,37 @@
             </div>
 
             <div class="action-container">
+                <button id="btn-to-staples" class="btn-primary">Volgende</button>
+            </div>
+        </main>
+
+        <main id="screen-staples" class="screen">
+            <div class="brand-container">
+                <h1 class="app-title">Wat heb je altijd in huis?</h1>
+            </div>
+            <p class="onboarding-subtitle">Chef Bram voegt deze basisproducten automatisch toe als ingrediënt, zonder dat je ze hoeft te fotograferen.</p>
+
+            <div class="ingredients-chips dislikes-chips" id="staples-presets">
+                <span class="chip staple-chip" data-value="pasta">Pasta <i class="fa-solid fa-check chip-check"></i></span>
+                <span class="chip staple-chip" data-value="rijst">Rijst <i class="fa-solid fa-check chip-check"></i></span>
+                <span class="chip staple-chip" data-value="couscous">Couscous <i class="fa-solid fa-check chip-check"></i></span>
+                <span class="chip staple-chip" data-value="olie">Olijfolie <i class="fa-solid fa-check chip-check"></i></span>
+                <span class="chip staple-chip" data-value="zout-peper">Zout & peper <i class="fa-solid fa-check chip-check"></i></span>
+                <span class="chip staple-chip" data-value="ui">Ui <i class="fa-solid fa-check chip-check"></i></span>
+                <span class="chip staple-chip" data-value="knoflook">Knoflook <i class="fa-solid fa-check chip-check"></i></span>
+                <span class="chip staple-chip" data-value="blikgroenten">Blikgroenten <i class="fa-solid fa-check chip-check"></i></span>
+                <span class="chip staple-chip" data-value="eieren">Eieren <i class="fa-solid fa-check chip-check"></i></span>
+                <span class="chip staple-chip" data-value="bloem">Bloem <i class="fa-solid fa-check chip-check"></i></span>
+            </div>
+
+            <div class="manual-ingredient-container">
+                <input type="text" id="input-manual-staple" placeholder="Iets anders? Typ het hier...">
+                <button id="btn-add-staple" aria-label="Voeg basisproduct toe">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+
+            <div class="action-container">
                 <button id="btn-to-camera" class="btn-primary">Profiel opslaan</button>
             </div>
         </main>
@@ -121,9 +152,9 @@
             </div>
             
             <div class="ingredients-chips" id="ingredients-list">
-                <span class="chip scan-chip">Wortel <i class="fa-solid fa-xmark chip-remove"></i></span>
-                <span class="chip scan-chip">Spinazie <i class="fa-solid fa-xmark chip-remove"></i></span>
-                <span class="chip scan-chip">Paprika <i class="fa-solid fa-xmark chip-remove"></i></span>
+                <span class="chip scan-chip" data-name="Wortel">Wortel <i class="fa-solid fa-xmark chip-remove"></i></span>
+                <span class="chip scan-chip" data-name="Spinazie">Spinazie <i class="fa-solid fa-xmark chip-remove"></i></span>
+                <span class="chip scan-chip" data-name="Paprika">Paprika <i class="fa-solid fa-xmark chip-remove"></i></span>
             </div>
 
             <div class="manual-ingredient-container">
@@ -277,6 +308,24 @@
             </div>
         </main>
 
+        <main id="screen-tip" class="screen">
+            <div class="brand-container">
+                <h1 class="app-title">Tip van Chef Bram 💡</h1>
+            </div>
+            <div class="tip-content">
+                <div class="tip-icon-container">
+                    <i class="fa-solid fa-lightbulb tip-bulb-icon"></i>
+                </div>
+                <div class="tip-card">
+                    <p id="tip-text" class="tip-text"></p>
+                </div>
+                <p class="tip-footer-text">Zo kook je nóg slimmer en duurzamer de volgende keer!</p>
+            </div>
+            <div class="action-container">
+                <button id="btn-tip-next" class="btn-primary">Bedankt Chef Bram!</button>
+            </div>
+        </main>
+
         <main id="screen-success" class="screen">
             <div class="brand-container">
                 <h1 class="app-title">Lekker bezig!</h1>
@@ -337,6 +386,7 @@
                     <div class="stat-box-total">
                         <p class="stat-label">Totaal CO₂ Gered</p>
                         <h2 id="total-co2-saved">0,0 kg</h2>
+                        <p class="stat-co2-comparison" id="stat-co2-km">≈ 0 km autorijden</p>
                     </div>
                 </div>
 
@@ -369,53 +419,138 @@
             </div>
         </main>
 
+        <main id="screen-profile" class="screen">
+            <div class="brand-container">
+                <h1 class="app-title">Mijn Profiel</h1>
+            </div>
+
+            <div class="profile-sections-container">
+                <div class="profile-section">
+                    <h3 class="profile-section-title"><i class="fa-solid fa-seedling"></i> Dieet</h3>
+                    <div class="diet-options-container profile-diet-options" id="profile-diet-options">
+                        <button class="diet-opt-btn" data-diet="vegan">Veganistisch</button>
+                        <button class="diet-opt-btn" data-diet="vega">Vegetarisch</button>
+                        <button class="diet-opt-btn" data-diet="flexi">Flexitarisch</button>
+                        <button class="diet-opt-btn" data-diet="pesco">Pescotarisch</button>
+                        <button class="diet-opt-btn" data-diet="glutenfree">Glutenvrij</button>
+                        <button class="diet-opt-btn" data-diet="lactosefree">Lactosevrij</button>
+                        <button class="diet-opt-btn" data-diet="keto">Keto</button>
+                        <button class="diet-opt-btn" data-diet="paleo">Paleo</button>
+                        <button class="diet-opt-btn" data-diet="lowcarb">Low-carb</button>
+                        <button class="diet-opt-btn" data-diet="halal">Halal</button>
+                        <button class="diet-opt-btn" data-diet="kosher">Kosher</button>
+                        <button class="diet-opt-btn active" data-diet="none">Geen specifiek dieet</button>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3 class="profile-section-title"><i class="fa-solid fa-face-grimace"></i> Niet lekker</h3>
+                    <div class="ingredients-chips dislikes-chips" id="profile-dislikes-list"></div>
+                    <div class="manual-ingredient-container" style="margin-top: 10px;">
+                        <input type="text" id="input-profile-dislike" placeholder="Voeg toe...">
+                        <button id="btn-profile-add-dislike" aria-label="Voeg dislike toe"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3 class="profile-section-title"><i class="fa-solid fa-house"></i> Altijd in huis</h3>
+                    <div class="ingredients-chips" id="profile-staples-list"></div>
+                    <div class="manual-ingredient-container" style="margin-top: 10px;">
+                        <input type="text" id="input-profile-staple" placeholder="Voeg toe...">
+                        <button id="btn-profile-add-staple" aria-label="Voeg basisproduct toe"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-container">
+                <button id="btn-save-profile" class="btn-primary">Opslaan</button>
+            </div>
+        </main>
+
         <main id="screen-info" class="screen">
             <div class="brand-container">
-                <h1 class="app-title">Hoe werkt Chef Bram?</h1>
+                <h1 class="app-title">Tips van Chef Bram</h1>
             </div>
             
             <div class="info-flow-container">
-                <p class="info-intro-text">Chef Bram helpt je om rondslingerende restjes, zoals die vergeten halve wortel of dat zakje spinazie, om te toveren tot een heerlijke maaltijd!</p>
+                <p class="info-intro-text">Kleine gewoontes maken een groot verschil. Chef Bram deelt zijn beste tips om slimmer, goedkoper én duurzamer te koken!</p>
                 
                 <div class="info-steps-scroll">
                     <div class="info-step-item">
-                        <div class="info-step-badge"><i class="fa-solid fa-camera"></i></div>
+                        <div class="info-step-badge"><i class="fa-solid fa-wheat-awn"></i></div>
                         <div class="info-step-text">
-                            <h4>1. Verspreid &amp; fotografeer</h4>
-                            <p>Leg al je restjes los van elkaar op het aanrecht. Maak er recht van bovenaf een duidelijke foto van voor het allerbeste scanresultaat.</p>
+                            <h4>Altijd basisingrediënten in huis</h4>
+                            <p>Zorg dat je altijd pasta, rijst of couscous in huis hebt. Met een paar restjes groenten heb je dan altijd een volwaardige maaltijd op tafel!</p>
                         </div>
                     </div>
 
                     <div class="info-step-item">
-                        <div class="info-step-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <div class="info-step-badge"><i class="fa-solid fa-jar"></i></div>
                         <div class="info-step-text">
-                            <h4>2. Controleer de scan</h4>
-                            <p>Chef Bram herkent automatisch je ingrediënten. Klopt er iets niet of mist er iets? You kunt altijd handmatig ingrediënten toevoegen of wissen.</p>
+                            <h4>Negeer de datum op kruiden</h4>
+                            <p>De houdbaarheidsdatum op gedroogde kruiden en specerijen is wettelijk verplicht, maar ze blijven jaren goed. Ruik er even aan — als ze nog lekker ruiken, kan je ze gewoon gebruiken!</p>
                         </div>
                     </div>
 
                     <div class="info-step-item">
-                        <div class="info-step-badge"><i class="fa-solid fa-brain"></i></div>
+                        <div class="info-step-badge"><i class="fa-solid fa-snowflake"></i></div>
                         <div class="info-step-text">
-                            <h4>3. Slimme recepten</h4>
-                            <p>De chef bedenkt maaltijden op basis van jouw dieet. Soms moet je een klein ingrediënt toevoegen uit de winkel, maar dat kost nooit meer dan € 2,-!</p>
+                            <h4>Vries slimmer in</h4>
+                            <p>Tomatenpuree, verse kruiden of citroenrasp die je niet opmaakt? Vries ze in kleine porties in. Zo heb je altijd de juiste hoeveelheid bij de hand zonder verspilling.</p>
                         </div>
                     </div>
 
                     <div class="info-step-item">
-                        <div class="info-step-badge"><i class="fa-solid fa-utensils"></i></div>
+                        <div class="info-step-badge"><i class="fa-solid fa-droplet"></i></div>
                         <div class="info-step-text">
-                            <h4>4. Kies, kook &amp; geniet</h4>
-                            <p>Kies je favoriete gerecht uit de top 3, volg de simpele kookstappen van Chef Bram en zet binnen no-time een heerlijke, duurzame maaltijd op tafel!</p>
+                            <h4>Gooi kookvocht nooit weg</h4>
+                            <p>Het water waarin je groenten of pasta hebt gekookt zit vol smaak en voedingsstoffen. Gebruik het als basis voor een soep of saus in plaats van het door de gootsteen te spoelen.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-step-item">
+                        <div class="info-step-badge"><i class="fa-solid fa-bread-slice"></i></div>
+                        <div class="info-step-text">
+                            <h4>Oud brood is goud waard</h4>
+                            <p>Brood dat begint op te drogen is niet weg! Snijd het in blokjes en bak het knapperig als croutons, of maal het fijn als zelfgemaakt paneermeel.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-step-item">
+                        <div class="info-step-badge"><i class="fa-solid fa-calendar-days"></i></div>
+                        <div class="info-step-text">
+                            <h4>Kook met het seizoen</h4>
+                            <p>Seizoensgroenten zijn niet alleen goedkoper, maar ook lekkerder en beter voor het milieu. Chef Bram kiest altijd voor wat de natuur op dat moment aanbiedt!</p>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="action-container">
-                <button id="btn-close-info" class="btn-primary">Snap ik!</button>
+                <button id="btn-close-info" class="btn-primary">Sluiten</button>
             </div>
         </main>
+
+        <!-- Hoeveelheid popup modal -->
+        <div id="quantity-modal" class="modal-overlay hidden">
+            <div class="modal-card">
+                <p class="modal-label">Hoeveel heb je van</p>
+                <p id="modal-ingredient-name" class="modal-ingredient-title"></p>
+                <div class="modal-quick-btns">
+                    <button class="modal-quick-btn" data-value="Beetje">Beetje</button>
+                    <button class="modal-quick-btn" data-value="½ pak">½ pak</button>
+                    <button class="modal-quick-btn" data-value="Vol pak">Vol pak</button>
+                    <button class="modal-quick-btn" data-value="Handvol">Handvol</button>
+                </div>
+                <div class="modal-input-row">
+                    <input type="text" id="modal-quantity-input" placeholder="Of typ zelf, bijv. 200ml...">
+                </div>
+                <div class="modal-actions">
+                    <button id="modal-btn-cancel" class="modal-btn-secondary">Annuleren</button>
+                    <button id="modal-btn-save" class="modal-btn-primary">Opslaan</button>
+                </div>
+            </div>
+        </div>
 
     </div>
 

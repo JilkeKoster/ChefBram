@@ -276,8 +276,27 @@ img {
     border-color: var(--accent-medium-green);
 }
 
+.chip-quantity {
+    background-color: var(--primary-dark-green);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-left: 2px;
+}
+
+.scan-chip {
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.scan-chip:hover {
+    background-color: #b4c4bf;
+    border-color: var(--primary-dark-green);
+}
+
 .chip-remove {
-    font-size: 12px;
     color: var(--accent-medium-green);
     cursor: pointer;
     transition: color 0.1s;
@@ -368,29 +387,41 @@ img {
 }
 
 #input-manual-ingredient, 
-#input-manual-dislike {
+#input-manual-dislike,
+#input-manual-staple,
+#input-profile-dislike,
+#input-profile-staple {
     flex-grow: 1;
     border: 2px solid var(--card-light-sand);
     border-radius: 25px;
     padding: 12px 20px;
     font-size: 14px;
+    font-family: 'Poppins', sans-serif;
     outline: none;
     color: var(--text-dark);
+    background-color: var(--white);
     transition: border-color 0.2s;
 }
 
 #input-manual-ingredient:focus, 
-#input-manual-dislike:focus {
+#input-manual-dislike:focus,
+#input-manual-staple:focus,
+#input-profile-dislike:focus,
+#input-profile-staple:focus {
     border-color: var(--accent-medium-green);
 }
 
 #btn-add-ingredient, 
-#btn-add-dislike {
+#btn-add-dislike,
+#btn-add-staple,
+#btn-profile-add-dislike,
+#btn-profile-add-staple {
     background-color: var(--primary-dark-green);
     color: var(--white);
     border: none;
     width: 46px;
     height: 46px;
+    flex-shrink: 0;
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -401,7 +432,10 @@ img {
 }
 
 #btn-add-ingredient:hover, 
-#btn-add-dislike:hover {
+#btn-add-dislike:hover,
+#btn-add-staple:hover,
+#btn-profile-add-dislike:hover,
+#btn-profile-add-staple:hover {
     background-color: var(--accent-medium-green);
 }
 
@@ -699,6 +733,57 @@ img {
 
 #feedback-text:focus { border-color: var(--accent-medium-green); }
 
+/* --- SCHERM TIP: DUURZAAMHEIDSTIP --- */
+.tip-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+    flex-grow: 1;
+    justify-content: center;
+    padding-bottom: 20px;
+}
+
+.tip-icon-container {
+    background-color: var(--bg-light-mint);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tip-bulb-icon {
+    font-size: 36px;
+    color: var(--primary-dark-green);
+}
+
+.tip-card {
+    background-color: var(--card-light-sand);
+    border-left: 4px solid var(--accent-medium-green);
+    border-radius: 16px;
+    padding: 22px 20px;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.tip-text {
+    font-size: 16px;
+    color: var(--text-dark);
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.tip-footer-text {
+    font-size: 13px;
+    color: var(--accent-medium-green);
+    font-weight: 600;
+    text-align: center;
+    padding: 0 10px;
+}
+
 /* --- SCHERM 8 & 9: SUCCESS & IMPACT --- */
 .success-content {
     display: flex;
@@ -783,6 +868,14 @@ img {
     border-radius: 16px;
     padding: 15px 10px;
     text-align: center;
+}
+
+.stat-co2-comparison {
+    font-size: 11px;
+    color: var(--accent-medium-green);
+    font-weight: 600;
+    margin-top: 4px;
+    line-height: 1.3;
 }
 
 .stat-box-total .stat-label {
@@ -948,6 +1041,195 @@ img {
     color: var(--text-dark);
     line-height: 1.4;
 }
+
+.staple-chip {
+    cursor: pointer;
+    background-color: var(--white);
+    border: 1px solid var(--btn-neutral-gray);
+    color: var(--text-dark);
+    transition: all 0.2s ease;
+}
+
+.staple-chip.selected {
+    background-color: var(--primary-dark-green);
+    color: var(--white);
+    border-color: var(--primary-dark-green);
+}
+
+.staple-chip.selected .chip-check {
+    color: var(--white);
+}
+
+.chip-check {
+    font-size: 11px;
+    color: var(--btn-neutral-gray);
+    transition: color 0.2s;
+}
+
+/* --- PROFIELSCHERM --- */
+.profile-sections-container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-bottom: 10px;
+}
+
+.profile-sections-container::-webkit-scrollbar { width: 0px; }
+
+.profile-section {
+    background-color: #fafafa;
+    border: 1px solid var(--card-light-sand);
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary-dark-green);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.profile-diet-options {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-top: 0;
+}
+
+/* --- HOEVEELHEID POPUP MODAL --- */
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    border-radius: 20px;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-card {
+    background-color: var(--white);
+    width: 100%;
+    border-radius: 24px 24px 0 0;
+    padding: 28px 24px 36px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: slideUp 0.25s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.modal-label {
+    font-size: 13px;
+    color: var(--accent-medium-green);
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: -10px;
+}
+
+.modal-ingredient-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary-dark-green);
+    text-align: center;
+}
+
+.modal-quick-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.modal-quick-btn {
+    background-color: var(--bg-light-mint);
+    color: var(--primary-dark-green);
+    border: 2px solid transparent;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.modal-quick-btn:hover,
+.modal-quick-btn.active {
+    background-color: var(--primary-dark-green);
+    color: var(--white);
+}
+
+.modal-input-row input {
+    width: 100%;
+    border: 2px solid var(--card-light-sand);
+    border-radius: 25px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    color: var(--text-dark);
+    transition: border-color 0.2s;
+}
+
+.modal-input-row input:focus {
+    border-color: var(--accent-medium-green);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.modal-btn-primary {
+    flex: 1;
+    background-color: var(--primary-dark-green);
+    color: var(--white);
+    border: none;
+    padding: 14px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.modal-btn-primary:hover { background-color: var(--accent-medium-green); }
+
+.modal-btn-secondary {
+    flex: 1;
+    background-color: var(--card-light-sand);
+    color: var(--primary-dark-green);
+    border: none;
+    padding: 14px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.modal-btn-secondary:hover { background-color: var(--bg-light-mint); }
 
 /* ==========================================
    6. DEDICATED UTILITY KNOOPKLEUREN

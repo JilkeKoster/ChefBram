@@ -4,15 +4,18 @@
 const screenStart = document.getElementById('screen-start');
 const screenDiet = document.getElementById('screen-diet');
 const screenDislikes = document.getElementById('screen-dislikes');
+const screenStaples = document.getElementById('screen-staples');
 const screenCamera = document.getElementById('screen-camera');
 const screenScan = document.getElementById('screen-scan');
 const screenRecipes = document.getElementById('screen-recipes');
 const screenIngredientsList = document.getElementById('screen-ingredients-list');
 const screenCookingSteps = document.getElementById('screen-cooking-steps');
 const screenRating = document.getElementById('screen-rating');
+const screenTip = document.getElementById('screen-tip');
 const screenSuccess = document.getElementById('screen-success');
 const screenCo2Success = document.getElementById('screen-co2-success');
 const screenStats = document.getElementById('screen-stats');
+const screenProfile = document.getElementById('screen-profile');
 const screenInfo = document.getElementById('screen-info');
 
 const btnStart = document.getElementById('btn-start');
@@ -28,7 +31,8 @@ const btnToRecipe = document.getElementById('btn-to-recipe');
 const btnToCooking = document.getElementById('btn-to-cooking');
 const btnFinish = document.getElementById('btn-finish');
 const btnSubmitRating = document.getElementById('btn-submit-rating');
-const btnSuccessNext = document.getElementById('btn-success-next'); 
+const btnTipNext = document.getElementById('btn-tip-next');
+const btnSuccessNext = document.getElementById('btn-success-next');
 const btnFinalFinish = document.getElementById('btn-final-finish');
 
 // ==========================================
@@ -47,6 +51,9 @@ const dietButtons = document.querySelectorAll('.diet-opt-btn');
 const dislikesPresetsContainer = document.getElementById('dislikes-presets');
 const inputManualDislike = document.getElementById('input-manual-dislike');
 const btnAddDislike = document.getElementById('btn-add-dislike');
+const staplesPresetsContainer = document.getElementById('staples-presets');
+const inputManualStaple = document.getElementById('input-manual-staple');
+const btnAddStaple = document.getElementById('btn-add-staple');
 
 // Handmatige ingrediënten elementen op Scherm 3
 const ingredientsListContainer = document.getElementById('ingredients-list');
@@ -66,7 +73,8 @@ let isEditingFromProfileBtn = false;
 // Gebruikersprofiel data-object
 let userPreferences = {
     diet: 'none',
-    dislikes: []
+    dislikes: [],
+    staples: []
 };
 
 // Globale statistieken
@@ -84,21 +92,22 @@ let appTotals = {
 // Profiel openen
 btnProfile.addEventListener('click', () => {
     const activeScreen = document.querySelector('.screen.active');
-    if (activeScreen.id === 'screen-diet' || activeScreen.id === 'screen-dislikes' || activeScreen.id === 'screen-stats' || activeScreen.id === 'screen-info') return;
+    const blocked = ['screen-diet','screen-dislikes','screen-staples','screen-stats','screen-info','screen-profile'];
+    if (blocked.includes(activeScreen.id)) return;
 
     previousActiveScreen = activeScreen;
-    isEditingFromProfileBtn = true;
+    renderProfileScreen();
 
     activeScreen.classList.remove('active');
-    screenDiet.classList.add('active');
+    screenProfile.classList.add('active');
     btnBack.classList.remove('hidden');
-    btnToCamera.innerText = "Instellingen opslaan";
 });
 
 // Statistieken dashboard openen
 btnShowStats.addEventListener('click', () => {
     const activeScreen = document.querySelector('.screen.active');
-    if (activeScreen.id === 'screen-diet' || activeScreen.id === 'screen-dislikes' || activeScreen.id === 'screen-stats' || activeScreen.id === 'screen-info') return;
+    const blocked = ['screen-diet','screen-dislikes','screen-staples','screen-stats','screen-info','screen-profile'];
+    if (blocked.includes(activeScreen.id)) return;
 
     previousActiveScreen = activeScreen;
     updateStatsDashboardDisplay();
@@ -111,7 +120,8 @@ btnShowStats.addEventListener('click', () => {
 // Uitleg informatiescherm openen
 btnInfo.addEventListener('click', () => {
     const activeScreen = document.querySelector('.screen.active');
-    if (activeScreen.id === 'screen-diet' || activeScreen.id === 'screen-dislikes' || activeScreen.id === 'screen-stats' || activeScreen.id === 'screen-info') return;
+    const blocked = ['screen-diet','screen-dislikes','screen-staples','screen-stats','screen-info','screen-profile'];
+    if (blocked.includes(activeScreen.id)) return;
 
     previousActiveScreen = activeScreen;
 
@@ -148,30 +158,40 @@ btnCloseInfo.addEventListener('click', () => {
 // 4. FLUIDE FLOW LOGICA (Knoppen vooruit)
 // ==========================================
 
-// Scherm 1 -> Scherm 1b
+// Scherm 1 -> Scherm 1b (onboarding) OF direct naar camera als profiel al is ingesteld
+let profielOpgeslagen = false;
+
 btnStart.addEventListener('click', () => {
     isEditingFromProfileBtn = false;
-    btnToCamera.innerText = "Profiel opslaan";
     screenStart.classList.remove('active');
-    screenDiet.classList.add('active');
     btnBack.classList.remove('hidden');
+
+    if (profielOpgeslagen) {
+        // Profiel al bekend — sla onboarding over en ga direct naar camera
+        screenCamera.classList.add('active');
+    } else {
+        screenDiet.classList.add('active');
+    }
 });
 
-// Scherm 1b -> Scherm 1c
+// Scherm 1b -> Scherm 1c (dislikes)
 btnToDislikes.addEventListener('click', () => {
     screenDiet.classList.remove('active');
     screenDislikes.classList.add('active');
 });
 
-// Scherm 1c -> Scherm 2
-btnToCamera.addEventListener('click', () => {
+// Scherm 1c -> Scherm 1d (staples)
+const btnToStaples = document.getElementById('btn-to-staples');
+btnToStaples.addEventListener('click', () => {
     screenDislikes.classList.remove('active');
-    if (isEditingFromProfileBtn && previousActiveScreen) {
-        previousActiveScreen.classList.add('active');
-        if (previousActiveScreen.id === 'screen-start') btnBack.classList.add('hidden');
-    } else {
-        screenCamera.classList.add('active');
-    }
+    screenStaples.classList.add('active');
+});
+
+// Scherm 1d -> Scherm 2
+btnToCamera.addEventListener('click', () => {
+    profielOpgeslagen = true;
+    screenStaples.classList.remove('active');
+    screenCamera.classList.add('active');
 });
 
 // Scherm 2 -> Scherm 3
@@ -226,7 +246,21 @@ btnFinish.addEventListener('click', () => {
     btnBack.classList.add('hidden'); 
 });
 
-// Scherm 7 -> Scherm 8
+// Duurzaamheidstips van Chef Bram
+const duurzaamheidsTips = [
+    "Zorg dat je altijd pasta, rijst of couscous in huis hebt. Met een paar restjes groenten heb je dan altijd een volwaardige maaltijd op tafel!",
+    "De houdbaarheidsdatum op gedroogde kruiden en specerijen is wettelijk verplicht, maar in werkelijkheid blijven ze jaren goed. Ruik er even aan — als ze nog lekker ruiken, kan je ze gewoon gebruiken!",
+    "Bewaar je overgebleven groenten in een vochtige doek in de koelkast. Ze blijven zo veel langer vers en je gooit minder weg.",
+    "Een halve citroen of limoen die over is? Pers hem uit en vries het sap in ijsblokjesvormpjes. Altijd handig voor soepen, sauzen of drankjes!",
+    "Koop vaker seizoensgroenten — die zijn niet alleen goedkoper, maar ook lekkerder en beter voor het milieu. Chef Bram kiest altijd voor wat de natuur op dat moment aanbiedt.",
+    "Gekookte rijst of pasta bewaar je prima 3 dagen in de koelkast. Maak altijd wat extra — dan heb je morgen al een vliegende start!",
+    "Brood dat begint op te drogen is niet weg! Snijd het in blokjes en bak het knapperig als croutons voor soep of salade.",
+    "Bewaar het kookvocht van groenten of pasta niet weg — het zit vol smaak en voedingsstoffen. Gebruik het als basis voor een soep of saus.",
+    "Tomatenpuree altijd maar een klein beetje nodig? Vries de rest per eetlepel in op bakpapier. Zo heb je altijd de juiste hoeveelheid bij de hand.",
+    "Groene kruiden zoals peterselie of bieslook die beginnen te slinken, kun je fijnhakken en invriezen in een ijsblokjesvorm met een scheutje water. Klaar voor gebruik!"
+];
+
+// Scherm 7 -> Scherm Tip
 btnSubmitRating.addEventListener('click', () => {
     appTotals.totalMoney += 2.80;
     appTotals.totalCo2 += 0.6;
@@ -235,7 +269,18 @@ btnSubmitRating.addEventListener('click', () => {
         rating: currentRatingValue || 5 
     });
 
+    // Kies een willekeurige tip
+    const randomTip = duurzaamheidsTips[Math.floor(Math.random() * duurzaamheidsTips.length)];
+    document.getElementById('tip-text').innerText = randomTip;
+
     screenRating.classList.remove('active');
+    screenTip.classList.add('active');
+    btnBack.classList.add('hidden');
+});
+
+// Scherm Tip -> Scherm 8
+btnTipNext.addEventListener('click', () => {
+    screenTip.classList.remove('active');
     screenSuccess.classList.add('active');
     animateCounter(savingsCounter, 2.80, "€ ", true);
 });
@@ -251,16 +296,33 @@ btnSuccessNext.addEventListener('click', () => {
 btnFinalFinish.addEventListener('click', () => {
     screenCo2Success.classList.remove('active');
     screenStart.classList.add('active');
+    btnBack.classList.add('hidden');
     
+    // Camera resetten
     btnCapture.innerText = "Maak foto";
     btnCapture.style.backgroundColor = "";
     btnCapture.style.color = "";
     cameraPreview.src = "img/keuken-placeholder.png";
+    cameraInput.value = "";  // ← Fix: zodat dezelfde foto opnieuw gekozen kan worden
     savedImage = null;
 
+    // Scan resetten
+    scanWrapper.classList.remove('scanned');
+    scanPreview.src = "img/keuken-placeholder.png";
+
+    // Ingrediënten chips resetten naar beginstand
+    ingredientsListContainer.innerHTML = `
+        <span class="chip scan-chip" data-name="Wortel">Wortel <i class="fa-solid fa-xmark chip-remove"></i></span>
+        <span class="chip scan-chip" data-name="Spinazie">Spinazie <i class="fa-solid fa-xmark chip-remove"></i></span>
+        <span class="chip scan-chip" data-name="Paprika">Paprika <i class="fa-solid fa-xmark chip-remove"></i></span>
+    `;
+    attachScanChipRemovalListeners();
+
+    // Invoervelden leegmaken
     inputManualIngredient.value = "";
     inputManualDislike.value = "";
 
+    // Rating resetten
     currentRatingValue = 0;
     feedbackText.value = "";
     stars.forEach(s => {
@@ -275,6 +337,10 @@ btnFinalFinish.addEventListener('click', () => {
 function updateStatsDashboardDisplay() {
     document.getElementById('total-money-saved').innerText = "€ " + appTotals.totalMoney.toFixed(2).replace('.', ',');
     document.getElementById('total-co2-saved').innerText = appTotals.totalCo2.toFixed(1).replace('.', ',') + " kg";
+
+    // CO₂ vergelijking: 0,6 kg CO₂ ≈ 4 km rijden → factor is 4/0,6 ≈ 6,67 km per kg
+    const kmEquivalent = Math.round(appTotals.totalCo2 * 6.67);
+    document.getElementById('stat-co2-km').innerText = "≈ " + kmEquivalent + " km autorijden";
 
     const beerKratten = appTotals.totalMoney / 14.00;
     const festivalTickets = appTotals.totalMoney / 80.00;
@@ -391,16 +457,256 @@ inputManualDislike.addEventListener('keypress', (e) => {
 });
 
 // ==========================================
+// 6b. INTERACTIE LOGICA: BASISPRODUCTEN (Scherm staples)
+// ==========================================
+document.querySelectorAll('.staple-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+        chip.classList.toggle('selected');
+        const value = chip.getAttribute('data-value');
+        if (chip.classList.contains('selected')) {
+            if (!userPreferences.staples.includes(value)) userPreferences.staples.push(value);
+        } else {
+            userPreferences.staples = userPreferences.staples.filter(i => i !== value);
+        }
+    });
+});
+
+function addManualStaple(inputEl, containerEl) {
+    const textValue = inputEl.value.trim();
+    if (textValue === '') return;
+    const lower = textValue.toLowerCase();
+    if (!userPreferences.staples.includes(lower)) userPreferences.staples.push(lower);
+
+    const newChip = document.createElement('span');
+    newChip.classList.add('chip', 'staple-chip', 'selected');
+    newChip.setAttribute('data-value', lower);
+    newChip.innerHTML = `${textValue} <i class="fa-solid fa-check chip-check"></i>`;
+    newChip.addEventListener('click', () => {
+        newChip.remove();
+        userPreferences.staples = userPreferences.staples.filter(i => i !== lower);
+    });
+
+    containerEl.appendChild(newChip);
+    inputEl.value = '';
+    inputEl.focus();
+}
+
+btnAddStaple.addEventListener('click', () => addManualStaple(inputManualStaple, staplesPresetsContainer));
+inputManualStaple.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') addManualStaple(inputManualStaple, staplesPresetsContainer);
+});
+
+// ==========================================
+// 6c. PROFIELSCHERM: RENDEREN & OPSLAAN
+// ==========================================
+function renderProfileScreen() {
+    // Dieet: sync actieve knop in profielscherm
+    document.querySelectorAll('#profile-diet-options .diet-opt-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-diet') === userPreferences.diet);
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#profile-diet-options .diet-opt-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            userPreferences.diet = btn.getAttribute('data-diet');
+        });
+    });
+
+    // Dislikes
+    const dislikesList = document.getElementById('profile-dislikes-list');
+    dislikesList.innerHTML = '';
+    userPreferences.dislikes.forEach(value => {
+        const chip = document.createElement('span');
+        chip.classList.add('chip', 'dislike-chip', 'selected');
+        chip.setAttribute('data-value', value);
+        chip.innerHTML = `${value} <i class="fa-solid fa-xmark chip-remove"></i>`;
+        chip.querySelector('.chip-remove').addEventListener('click', () => {
+            chip.remove();
+            userPreferences.dislikes = userPreferences.dislikes.filter(i => i !== value);
+        });
+        dislikesList.appendChild(chip);
+    });
+
+    // Staples
+    const staplesList = document.getElementById('profile-staples-list');
+    staplesList.innerHTML = '';
+    userPreferences.staples.forEach(value => {
+        const chip = document.createElement('span');
+        chip.classList.add('chip', 'staple-chip', 'selected');
+        chip.setAttribute('data-value', value);
+        chip.innerHTML = `${value} <i class="fa-solid fa-check chip-check"></i>`;
+        chip.querySelector('.chip-check').addEventListener('click', () => {
+            chip.remove();
+            userPreferences.staples = userPreferences.staples.filter(i => i !== value);
+        });
+        chip.addEventListener('click', () => {
+            chip.remove();
+            userPreferences.staples = userPreferences.staples.filter(i => i !== value);
+        });
+        staplesList.appendChild(chip);
+    });
+}
+
+// Profiel-dislike toevoegen
+const inputProfileDislike = document.getElementById('input-profile-dislike');
+const btnProfileAddDislike = document.getElementById('btn-profile-add-dislike');
+function addProfileDislike() {
+    const textValue = inputProfileDislike.value.trim().toLowerCase();
+    if (!textValue) return;
+    if (!userPreferences.dislikes.includes(textValue)) userPreferences.dislikes.push(textValue);
+    const dislikesList = document.getElementById('profile-dislikes-list');
+    const chip = document.createElement('span');
+    chip.classList.add('chip', 'dislike-chip', 'selected');
+    chip.setAttribute('data-value', textValue);
+    chip.innerHTML = `${textValue} <i class="fa-solid fa-xmark chip-remove"></i>`;
+    chip.querySelector('.chip-remove').addEventListener('click', () => {
+        chip.remove();
+        userPreferences.dislikes = userPreferences.dislikes.filter(i => i !== textValue);
+    });
+    dislikesList.appendChild(chip);
+    inputProfileDislike.value = '';
+    inputProfileDislike.focus();
+}
+btnProfileAddDislike.addEventListener('click', addProfileDislike);
+inputProfileDislike.addEventListener('keypress', (e) => { if (e.key === 'Enter') addProfileDislike(); });
+
+// Profiel-staple toevoegen
+const inputProfileStaple = document.getElementById('input-profile-staple');
+const btnProfileAddStaple = document.getElementById('btn-profile-add-staple');
+function addProfileStaple() {
+    const textValue = inputProfileStaple.value.trim();
+    if (!textValue) return;
+    const lower = textValue.toLowerCase();
+    if (!userPreferences.staples.includes(lower)) userPreferences.staples.push(lower);
+    const staplesList = document.getElementById('profile-staples-list');
+    const chip = document.createElement('span');
+    chip.classList.add('chip', 'staple-chip', 'selected');
+    chip.setAttribute('data-value', lower);
+    chip.innerHTML = `${textValue} <i class="fa-solid fa-check chip-check"></i>`;
+    chip.addEventListener('click', () => {
+        chip.remove();
+        userPreferences.staples = userPreferences.staples.filter(i => i !== lower);
+    });
+    staplesList.appendChild(chip);
+    inputProfileStaple.value = '';
+    inputProfileStaple.focus();
+}
+btnProfileAddStaple.addEventListener('click', addProfileStaple);
+inputProfileStaple.addEventListener('keypress', (e) => { if (e.key === 'Enter') addProfileStaple(); });
+
+// Profiel opslaan knop
+document.getElementById('btn-save-profile').addEventListener('click', () => {
+    profielOpgeslagen = true;
+    screenProfile.classList.remove('active');
+    if (previousActiveScreen) {
+        previousActiveScreen.classList.add('active');
+        if (previousActiveScreen.id === 'screen-start') btnBack.classList.add('hidden');
+    } else {
+        screenStart.classList.add('active');
+        btnBack.classList.add('hidden');
+    }
+});
+
+// ==========================================
 // 7. LOGICA INGREDIËNTEN CHIPS TOEVOEGEN & VERWIJDEREN (Scherm 3)
 // ==========================================
+
+// Modal elementen
+const quantityModal = document.getElementById('quantity-modal');
+const modalIngredientName = document.getElementById('modal-ingredient-name');
+const modalQuantityInput = document.getElementById('modal-quantity-input');
+const modalBtnSave = document.getElementById('modal-btn-save');
+const modalBtnCancel = document.getElementById('modal-btn-cancel');
+const modalQuickBtns = document.querySelectorAll('.modal-quick-btn');
+let activeChip = null;
+
+function openQuantityModal(chip) {
+    activeChip = chip;
+    const name = chip.getAttribute('data-name') || chip.childNodes[0].textContent.trim().replace('?', '');
+    modalIngredientName.innerText = name;
+
+    // Vul huidig quantity in als die al bestaat
+    const existingQty = chip.getAttribute('data-quantity') || '';
+    modalQuantityInput.value = existingQty;
+
+    // Reset snelknoppen
+    modalQuickBtns.forEach(b => b.classList.remove('active'));
+    if (existingQty) {
+        modalQuickBtns.forEach(b => {
+            if (b.getAttribute('data-value') === existingQty) b.classList.add('active');
+        });
+    }
+
+    quantityModal.classList.remove('hidden');
+    setTimeout(() => modalQuantityInput.focus(), 300);
+}
+
+function closeQuantityModal() {
+    quantityModal.classList.add('hidden');
+    activeChip = null;
+    modalQuantityInput.value = '';
+    modalQuickBtns.forEach(b => b.classList.remove('active'));
+}
+
+function saveQuantity() {
+    if (!activeChip) return;
+    const quantity = modalQuantityInput.value.trim();
+    const name = activeChip.getAttribute('data-name');
+
+    activeChip.setAttribute('data-quantity', quantity);
+
+    // Update de chip-tekst: naam + hoeveelheid badge + verwijder-icoon
+    const quantityBadge = quantity
+        ? `<span class="chip-quantity">${quantity}</span> `
+        : '';
+    activeChip.innerHTML = `${name} ${quantityBadge}<i class="fa-solid fa-xmark chip-remove"></i>`;
+
+    // Herbevestig de verwijder-listener
+    activeChip.querySelector('.chip-remove').addEventListener('click', (e) => {
+        e.stopPropagation();
+        activeChip.remove();
+    });
+
+    closeQuantityModal();
+}
+
+// Snelknoppen in modal
+modalQuickBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        modalQuickBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        modalQuantityInput.value = btn.getAttribute('data-value');
+    });
+});
+
+modalBtnSave.addEventListener('click', saveQuantity);
+modalBtnCancel.addEventListener('click', closeQuantityModal);
+modalQuantityInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') saveQuantity();
+});
+
+// Klik buiten modal sluit hem
+quantityModal.addEventListener('click', (e) => {
+    if (e.target === quantityModal) closeQuantityModal();
+});
 function attachScanChipRemovalListeners() {
     document.querySelectorAll('.scan-chip').forEach(chip => {
+        // Verwijder bestaande listeners door een clone te maken (alleen als nog niet gedaan)
+        if (chip.dataset.listenerAttached) return;
+        chip.dataset.listenerAttached = 'true';
+
+        // Klik op het x-icoontje: verwijder chip
         const removeIcon = chip.querySelector('.chip-remove');
         if (removeIcon) {
-            removeIcon.addEventListener('click', () => {
+            removeIcon.addEventListener('click', (e) => {
+                e.stopPropagation();
                 chip.remove();
             });
         }
+
+        // Klik op de chip zelf: open hoeveelheid modal
+        chip.addEventListener('click', (e) => {
+            if (e.target.classList.contains('chip-remove')) return;
+            openQuantityModal(chip);
+        });
     });
 }
 attachScanChipRemovalListeners();
@@ -410,6 +716,7 @@ function addSingleIngredientChip() {
     if (textValue !== "") {
         const newChip = document.createElement('span');
         newChip.classList.add('chip', 'scan-chip'); 
+        newChip.setAttribute('data-name', textValue);
         newChip.innerHTML = `${textValue} <i class="fa-solid fa-xmark chip-remove"></i>`;
         ingredientsListContainer.appendChild(newChip);
         attachScanChipRemovalListeners();
@@ -480,7 +787,7 @@ function animateCounter(element, target, prefix = "", isMoney = true, suffix = "
 btnBack.addEventListener('click', () => {
     const activeScreen = document.querySelector('.screen.active');
 
-    if (activeScreen.id === 'screen-stats' || activeScreen.id === 'screen-info') {
+    if (['screen-stats','screen-info','screen-profile'].includes(activeScreen.id)) {
         activeScreen.classList.remove('active');
         if (previousActiveScreen) {
             previousActiveScreen.classList.add('active');
@@ -489,14 +796,6 @@ btnBack.addEventListener('click', () => {
             screenStart.classList.add('active');
             btnBack.classList.add('hidden');
         }
-        return;
-    }
-
-    if (isEditingFromProfileBtn && (activeScreen.id === 'screen-diet' || activeScreen.id === 'screen-dislikes')) {
-        activeScreen.classList.remove('active');
-        previousActiveScreen.classList.add('active');
-        if (previousActiveScreen.id === 'screen-start') btnBack.classList.add('hidden');
-        isEditingFromProfileBtn = false;
         return;
     }
 
@@ -509,9 +808,13 @@ btnBack.addEventListener('click', () => {
         screenDislikes.classList.remove('active');
         screenDiet.classList.add('active');
     }
+    else if (screenStaples.classList.contains('active')) {
+        screenStaples.classList.remove('active');
+        screenDislikes.classList.add('active');
+    }
     else if (screenCamera.classList.contains('active')) {
         screenCamera.classList.remove('active');
-        screenDislikes.classList.add('active');
+        screenStaples.classList.add('active');
     } 
     else if (screenScan.classList.contains('active')) {
         screenScan.classList.remove('active');
@@ -529,7 +832,6 @@ btnBack.addEventListener('click', () => {
     else if (screenCookingSteps.classList.contains('active')) {
         screenCookingSteps.classList.remove('active');
         if (previousActiveScreen && previousActiveScreen.id === 'screen-stats') {
-            // Als we vanuit de historie kwamen, brengt de terugknop ons keurig terug naar de historie
             screenStats.classList.add('active');
         } else {
             screenIngredientsList.classList.add('active');
