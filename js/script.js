@@ -838,3 +838,30 @@ btnBack.addEventListener('click', () => {
         }
     }
 });
+
+// ==========================================
+// 11. MOBIELE VERBETERINGEN
+// ==========================================
+
+// Scroll scherm terug naar boven bij schermwissel
+function scrollScreenToTop() {
+    const activeScreen = document.querySelector('.screen.active');
+    if (activeScreen) activeScreen.scrollTop = 0;
+}
+document.querySelectorAll('.btn-primary, .btn-secondary').forEach(btn => {
+    btn.addEventListener('click', () => setTimeout(scrollScreenToTop, 50));
+});
+
+// iOS: voorkom dat de pagina mee-scrollt buiten de app
+document.addEventListener('touchmove', (e) => {
+    if (e.target.closest('.screen') || e.target.closest('.modal-card')) return;
+    e.preventDefault();
+}, { passive: false });
+
+// Sluit toetsenbord bij tap buiten een inputveld
+document.addEventListener('touchend', (e) => {
+    const tag = e.target.tagName.toLowerCase();
+    if (tag !== 'input' && tag !== 'textarea') {
+        document.activeElement?.blur();
+    }
+});
